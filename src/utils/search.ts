@@ -1,31 +1,23 @@
 import type { BlogEntry } from "../types/models";
 
-/**
- * Entfernt sehr simpel alle HTML-Tags aus einem String.
- */
 export function stripHtml(html: string): string {
   if (!html) return "";
   return html.replace(/<[^>]*>/g, " ");
 }
 
-/**
- * Normalisiert einen String für vergleichbare Suche:
- */
-export function normalize(s: string): string {
-  if (!s) return "";
-  return s.toLowerCase().replace(/\s+/g, " ").trim();
+export function normalize(text: string): string {
+  if (!text) return "";
+  return text.toLowerCase().replace(/\s+/g, " ").trim();
 }
-
 /**
- * Prüft, ob needle (Suchbegriff) im haystack (zu durchsuchender Text) vorkommt.
+ * Prüft, ob Suchbegriff im haystack ist
  */
 export function matches(textToSearch: string, searchTerm: string): boolean {
   const normalizedText = normalize(textToSearch);
   const normalizedSearch = normalize(searchTerm);
-  if (!normalizedSearch) return true; // leere Suche matcht alles
+  if (!normalizedSearch) return true; 
   return normalizedText.includes(normalizedSearch);
 }
-
 /**
  * Baut einen durchsuchbaren Text (textToSearch) aus einem Blogpost.
  */
