@@ -63,6 +63,7 @@
         </div>
       </div>
     </nav>
+
     <!-- Page Header-->
     <header
       class="masthead"
@@ -79,33 +80,53 @@
         </div>
       </div>
     </header>
+
     <!-- Main Content-->
     <div class="container px-4 px-lg-5">
       <div class="row gx-4 gx-lg-5 justify-content-center">
         <div class="col-md-10 col-lg-8 col-xl-7">
-          <!-- Post preview-->
+          <!-- Suche -->
+          <form method="GET" action="/" class="mb-4">
+            <div class="input-group">
+              <input
+                type="search"
+                class="form-control"
+                name="q"
+                value="{{ query | default('') }}"
+                placeholder="Suche nach Titel, Autor, Teaser oder Inhalt…"
+                aria-label="Suche"
+              />
+              <button class="btn btn-primary" type="submit">Suchen</button>
+            </div>
+          </form>
+          {% if query %}
+          <p class="text-muted mb-4">
+            <strong>{{ total }}</strong> Treffer für „{{ query }}“
+          </p>
+          {% endif %}
+          <!-- Suche -->
 
           <!-- Divider-->
           <hr class="my-4" />
+
           <!-- Post preview-->
-          {%for item in entryData%}
+          {% for item in entryData %}
           <div class="post-preview">
-            <a href="post/{{item.id}}"
-              ><h2 class="post-title">{{item.title | safe}}</h2></a
-            >
-            <h3 class="post-subtitle">{{item.teaser | safe}}</h3>
+            <a href="post/{{item.id}}">
+              <h2 class="post-title">{{ item.title | safe }}</h2>
+            </a>
+            <h3 class="post-subtitle">{{ item.teaser | safe }}</h3>
             <p class="post-meta">
-              {{item.author | safe}}
+              {{ item.author | safe }}
               <a href="#!">Start Bootstrap</a>
-              {{item.createdAt | formatDate }}
+              {{ item.createdAt | formatDate }}
             </p>
           </div>
-          {%endfor%}
-          <!-- Divider-->
-          <hr class="my-4" />
+          {% endfor %}
 
           <!-- Divider-->
           <hr class="my-4" />
+
           <!-- Pager-->
           <div class="d-flex justify-content-end mb-4">
             <a class="btn btn-primary text-uppercase" href="#!"
@@ -115,6 +136,7 @@
         </div>
       </div>
     </div>
+
     <!-- Footer-->
     <footer class="border-top">
       <div class="container px-4 px-lg-5">
@@ -153,6 +175,7 @@
         </div>
       </div>
     </footer>
+
     <!-- Bootstrap core JS-->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
     <!-- Core theme JS-->

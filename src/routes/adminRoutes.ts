@@ -6,6 +6,7 @@ import updateController from "../controllers/admin/updateController";
 import createPageController from "../controllers/admin/createPageController";
 import createController from "../controllers/admin/createController";
 import { upload } from "../multerConfig";
+
 const router = express.Router();
 
 router
