@@ -4,14 +4,20 @@ import cors from "cors";
 import { Request, Response } from "express";
 import nunjucks from "nunjucks";
 import entryData from "./data/entries.json";
+import publicRoutes from "./routes/publicRoutes";
+import adminRoutes from "./routes/adminRoutes";
+import * as path from "node:path";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 app.use(cors());
 
 app.use(express.static("public"));
+app.use(express.urlencoded({ extended: true })); // für form-urlencoded (HTML forms)
+app.use(express.json()); // für JSON body
+app.use("/uploads", express.static(path.join(__dirname, "public/assets/img")));
 
-const nunEnv = nunjucks.configure("src/templates", {
+const nunEnv = nunjucks.configure("src/views", {
   autoescape: true,
   express: app,
 });
@@ -24,27 +30,13 @@ nunEnv.addFilter("formatDate", function (timestamp: number) {
   });
 });
 
-app.get("/", (req: Request, res: Response) => {
-  res.render("index.html", {
-    title: "Home Page",
-    entryData,
-  });
-});
+//routing
+app.use(publicRoutes).use("/admin", adminRoutes);
 
-app.get("/contact", (req: Request, res: Response) => {
-  res.render("contact.html", {
-    title: "Contact Page",
-  });
-});
-app.get("/about", (req: Request, res: Response) => {
-  res.render("about.html", {
-    title: "About Page",
-  });
-});
 //routing dynamik
-app.get("/post/:createdAt", (req: Request, res: Response) => {
-  const postTimestamp = parseInt(req.params.createdAt);
-  const post = entryData.find((entry) => entry.createdAt === postTimestamp);
+app.get("/post/:id", (req: Request, res: Response) => {
+  const id = req.params.id;
+  const post = entryData.find((entry) => entry.id === id);
 
   if (!post) {
     return res.status(404).send("Post not found");
