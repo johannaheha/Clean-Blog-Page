@@ -96,12 +96,12 @@
                 placeholder="Suche nach Titel, Autor, Teaser oder Inhalt…"
                 aria-label="Suche"
               />
-              <button class="btn btn-primary" type="submit">Suchen</button>
+              <button class="btn btn-primary" type="submit">Search</button>
             </div>
           </form>
-          {% if query %}
+          {% if searchParameter %}
           <p class="text-muted mb-4">
-            <strong>{{ total }}</strong> Treffer für „{{ query }}“
+            <strong>{{ total }}</strong> Treffer für „{{ searchParameter }}“
           </p>
           {% endif %}
           <!-- Suche -->
